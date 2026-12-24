@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Mobile access: one-click remote connection",
+    "description": "One-click phone/tablet remote access for this DSH: enter a domain hosted on Cloudflare and the plugin prepares cloudflared, creates the tunnel, routes DNS, adds the hostname to DSH trust settings and starts the tunnel. Includes phone/tablet layout and PWA status-bar polish."
+  }
+}

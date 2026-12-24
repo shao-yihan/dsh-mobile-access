@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "移动访问：一键远程连接",
+    "description": "给当前 DSH 一键配置手机/平板远程访问：输入自己的 Cloudflare 域名，自动准备 cloudflared、创建隧道、绑定 DNS、写入 DSH 信任域名并启动，附带手机/平板布局与 PWA 状态栏优化。"
+  }
+}
