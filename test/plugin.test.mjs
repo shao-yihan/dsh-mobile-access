@@ -5,14 +5,15 @@ import path from 'node:path';
 import { promises as fs } from 'node:fs';
 import { apply } from '../index.js';
 
-test('client.js targets only core DSH selectors (no optional wallpaper/HUD plugin classes)', async () => {
+test('client.js targets only core DSH selectors', async () => {
   const source = await fs.readFile(new URL('../client.js', import.meta.url), 'utf8');
   const css = source.slice(source.indexOf('const css = `'), source.lastIndexOf('`;'));
-  assert.doesNotMatch(css, /\.we-[\w-]+/);
-  assert.doesNotMatch(css, /\.uwh-[\w-]+/);
-  assert.doesNotMatch(css, /wallpaper-engine-glass|we-repo-panel|we-rope|uwh-topbar|uwh-cost/);
-  assert.match(css, /\.mP3x-q_frame/);
-  assert.match(css, /\.V4vHZW_scroll/);
+  const classes = [...css.matchAll(/\.([A-Za-z][\w-]*)/g)].map((match) => match[1]);
+  assert.ok(classes.length > 0);
+  // Allowed prefixes are the DSH core UI modules this plugin deliberately styles.
+  const corePrefix = /^(?:mP3x-q|an3WzG|V4vHZW|GRgSLq|wtg9ga|AnXs9G|acoR2W)_/;
+  const foreign = [...new Set(classes.filter((name) => !corePrefix.test(name)))];
+  assert.deepEqual(foreign, [], `non-core class selectors found: ${foreign.join(', ')}`);
 });
 
 test('apply registers mobile_access + head meta and status/disable work without configuration', async () => {

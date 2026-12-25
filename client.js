@@ -3,8 +3,8 @@ window.__ModuleLoader__.load({
   factory() {
     const css = `
 /* dsh-mobile-access — phone/tablet layout polish for DeepSeek Harness.
-   Core DSH UI only: no wallpaper-engine, dsh-better-hud or other third-party plugin selectors are
-   required. Works on a vanilla DSH 0.3 install; desktop (>1200px) is untouched. */
+   Only core DSH layout classes are targeted. No third-party plugin classes, DOM or data are read or
+   modified by this stylesheet. Works on a vanilla DSH 0.3 install; desktop (>1200px) is untouched. */
 
 @media (max-width: 1200px) {
   /* Let the app shell own scrolling; don't let a drag move the whole rounded frame up/down. */

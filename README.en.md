@@ -1,6 +1,8 @@
 # dsh-mobile-access
 
-One-click phone/tablet remote access for DeepSeek Harness (DSH), packaged as a DSH plugin. The bundled small-screen styles target the core DSH UI only and do not require wallpaper-engine, dsh-better-hud or any other third-party plugin.
+One-click phone/tablet remote access for DeepSeek Harness (DSH), packaged as a DSH plugin. The bundled small-screen styles target the core DSH UI only and do not require any third-party plugin.
+
+The phone opens **the user's own running DSH host** through a Cloudflare Tunnel. Therefore the plugins the user has installed in their own DSH profile are delivered to the phone by DSH's normal plugin system — this project does not bundle, copy or enable anyone else's plugins. Host-side plugins keep running on the computer; Web client plugins appear in the phone browser automatically. The bundled CSS only touches core DSH layout classes, never third-party plugin UI.
 
 Give the agent your own Cloudflare-hosted domain (for example `https://dsh.example.com`). The plugin prepares `cloudflared`, walks you through one browser authorization, creates or reuses a Cloudflare Tunnel, routes DNS, adds the hostname to DSH's trusted hosts / public URL, and starts the tunnel. The tunnel follows the current DSH web port on every DSH start. A phone/tablet layout and PWA polish layer is bundled as well.
 

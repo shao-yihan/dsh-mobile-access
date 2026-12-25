@@ -1,11 +1,11 @@
 /**
  * Early <head> script injected into DSH's index. It only runs the "edge-to-edge" part on:
- *   - iPhone / iPod, always (as before in dsh-mobile-compact)
+ *   - iPhone / iPod, always
  *   - iPad, only when already running as a home-screen standalone web app
  * Other browsers / desktops are untouched.
  *
- * The attribute values are namespaced to this plugin so a user can also run dsh-mobile-compact
- * or another layout plugin without sharing state.
+ * The attribute values are namespaced to this plugin so it can coexist with any other layout plugin
+ * without sharing state.
  */
 export const MOBILE_META_MARKER = 'data-dsh-mobile-access-meta';
 export const STANDALONE_ATTR = 'data-dsh-mobile-access-standalone';
