@@ -5,6 +5,16 @@ import path from 'node:path';
 import { promises as fs } from 'node:fs';
 import { apply } from '../index.js';
 
+test('client.js targets only core DSH selectors (no optional wallpaper/HUD plugin classes)', async () => {
+  const source = await fs.readFile(new URL('../client.js', import.meta.url), 'utf8');
+  const css = source.slice(source.indexOf('const css = `'), source.lastIndexOf('`;'));
+  assert.doesNotMatch(css, /\.we-[\w-]+/);
+  assert.doesNotMatch(css, /\.uwh-[\w-]+/);
+  assert.doesNotMatch(css, /wallpaper-engine-glass|we-repo-panel|we-rope|uwh-topbar|uwh-cost/);
+  assert.match(css, /\.mP3x-q_frame/);
+  assert.match(css, /\.V4vHZW_scroll/);
+});
+
 test('apply registers mobile_access + head meta and status/disable work without configuration', async () => {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-mobile-access-plugin-'));
   const previousHome = process.env.DSH_HOME;

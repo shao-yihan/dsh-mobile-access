@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1 (2026-12-25)
+
+- Decoupled the bundled mobile styles from optional third-party plugins: removed all wallpaper-engine
+  (`.we-*`), dsh-better-hud (`.uwh-*`) and wallpaper-library specific CSS. The stylesheet now only
+  targets core DSH 0.3 UI classes and works on a vanilla install.
+- Updated docs to state the plugin boundary explicitly.
+
 ## 0.1.0 (2026-12-24)
 
 Initial public version.

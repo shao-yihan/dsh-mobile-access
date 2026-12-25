@@ -1,6 +1,6 @@
 {
   "name": "dsh-mobile-access",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "One-click Cloudflare Tunnel remote access plus phone/tablet layout and PWA polish for DeepSeek Harness.",
   "license": "MIT",
   "private": false,

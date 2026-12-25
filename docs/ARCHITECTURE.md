@@ -57,8 +57,8 @@ index.js (Host)
 
 - `src/mobile-meta.js`：在 `<head>` 末尾注入一个立即执行的脚本。只对 iPhone/iPod（始终）和 iPad（仅 standalone）设置 `viewport-fit=cover`、`apple-mobile-web-app-capable`、`apple-mobile-web-app-status-bar-style=black-translucent`，并在 standalone 时给 `<html>` 加 `data-dsh-mobile-access-standalone`。其他环境原样不动。
 - `client.js`：通过 `window.__ModuleLoader__.load` 注入一个 `<style>`，退出时移除。CSS 只在 ≤1200px 生效；其中 `data-dsh-mobile-access-standalone` 的 100vh 高度修复只用于 ≤600px，iPad 不使用（iPadOS 26 窗口模式会页面过高）。
-- 所有 `:has()`、全屏 `backdrop-filter` 都避免使用，减少实时壁纸/滚动时的重算和 GPU 开销。
-- 可选插件的类名（`.uwh-topbar`、`.uwh-cost`、`.GRgSLq_dock`、`.we-rope` 等）只是附加福利；没有这些插件时对应规则不匹配。
+- 所有 `:has()`、全屏 `backdrop-filter` 都避免使用，减少滚动/重绘时的重算和 GPU 开销。
+- 样式只针对 DSH 本体核心 UI 的类名（如 `.mP3x-q_frame`、`.V4vHZW_scroll`、`.GRgSLq_root`、`.GRgSLq_dock` 等）；不包含 wallpaper-engine、dsh-better-hud 或其它第三方插件的专属规则。第三方插件可能改变 DOM/视觉，若需要只为某插件做额外适配，应由用户自行选择或另装相应扩展。
 
 ## 为什么不用 Cloudflare API Token
 

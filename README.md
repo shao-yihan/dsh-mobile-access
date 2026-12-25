@@ -4,14 +4,14 @@
 
 同时自带一套仅小屏生效的手机/平板界面优化：iPhone 灵动岛安全区、透明状态栏、PWA 元信息、紧凑头部/消息边距、抽屉可读性等。
 
-> 这是 `dsh-mobile-compact` + 手工 Cloudflare Tunnel 配置的通用化版本。它不会修改 DSH 安装目录；所有远程连接都通过 Cloudflare Tunnel 连回当前这台正在运行的 DSH。
+> 这是原来的手机/平板布局思路 + 手工 Cloudflare Tunnel 配置的通用化版本。客户端样式只针对 **DSH 本体 UI**，不依赖 wallpaper-engine、dsh-better-hud 或其他第三方插件。它不会修改 DSH 安装目录；所有远程连接都通过 Cloudflare Tunnel 连回当前这台正在运行的 DSH。
 
 ## 功能
 
 - **一键远程访问（核心）**：输入 `https://dsh.example.com`，自动完成 Tunnel 创建、DNS 路由、DSH 信任域名设置、启动隧道。
 - **随 DSH 自动运行**：只要 DSH 启动时远程访问处于开启状态，插件会用当前的本地 Web 端口自动拉起隧道，无需额外的计划任务。
 - **移动端 PWA 体验**：注入必要的 `<meta>`，在 iPhone/iPad 主屏幕 Web App 中实现透明状态栏 / 安全区适配；手机端底部高度修复针对 iOS 26 的 `100dvh` 问题。
-- **手机/平板布局**：≤1200px 收紧标题栏、消息边距和输入区；手机隐藏占位 HUD、每轮消耗和被截断的统计栏——这些选择器来自可选的 `dsh-better-hud`，没装时自动无效，不会报错。
+- **手机/平板布局（DSH 本体）**：≤1200px 收紧标题栏、消息边距和输入区；手机隐藏 DSH 自带的输入框统计 dock；包含手机/Pad 安全区、滚动锁定与 iOS PWA 状态栏适配。**不包含**壁纸引擎、HUD 或其它第三方插件的专属样式（没装那些插件也能完整工作）。
 - **纯 DSH 插件**：通过标准 DSH 工具 `mobile_access` 调用；无独立服务、无数据库、无 npm 运行依赖。
 
 ## 前置条件
@@ -150,7 +150,7 @@ DSH 的 `connection.trustedHosts` 和 `web-runtime.publicUrl` 是让自定义域
 | 返回 `warnings` 提到 trustedHosts / publicUrl | 自动改 DSH 配置失败；按 warning 里的 YAML 片段手动合并到 DSH profile 的 `cordis.patch.yml` 并重启 DSH |
 | 公网打开空白 / WebSocket 失败 | 查看 `status` 的 `running/localOrigin`，并确认 DOM/隧道健康：`cloudflared tunnel info <name>`；确认 DSH 还在这台机器这个端口上运行 |
 | 手机加载旧页面 | iOS 主屏幕 Web App 会缓存旧页；删除旧图标后从新 URL 重新“添加到主屏幕”，或使用带 `?v=` 的新地址 |
-| 手机/Pad 卡顿 | 远程访问本身只做转发；卡顿通常来自动画壁纸/液态玻璃。先暂停壁纸或在壁纸设置里降低实时帧率/关闭 3D 视差对比 |
+| 手机/Pad 卡顿 | 远程访问本身只做转发；卡顿通常来自页面里的重特效或超长会话。先对比停用动画/主题类插件后的差别，或换一个短会话测试 |
 | 想确认现在状态 | 让 Agent 调 `mobile_access` `action: "status"`，返回 `running`、`publicUrl`、`loggedIn`、`lastError` 等 |
 
 日志与状态位于 `<DSH_HOME>/mobile-access/`：`state.json`、`cloudflared.yml`、`cloudflared.log`。日志中可能包含 Tunnel 名称/ID 与连接信息，分享前请先脱敏。
