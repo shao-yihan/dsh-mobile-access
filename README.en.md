@@ -23,8 +23,10 @@ An existing subdomain such as `dsh.example.com` works too, as long as the domain
 ## Install
 
 ```powershell
-dsh plugin --profile desktop add "github:<owner>/dsh-mobile-access"
+dsh plugin --profile desktop add "github:shao-yihan/dsh-mobile-access"
 ```
+
+Repository: <https://github.com/shao-yihan/dsh-mobile-access>
 
 ## Use in a DSH conversation
 

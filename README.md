@@ -34,13 +34,13 @@
 
 ## 安装
 
-发布到 GitHub 后，在目标机器上执行（把 `<owner>` 换成 GitHub 用户名/组织名）：
+在目标机器上执行：
 
 ```powershell
-dsh plugin --profile desktop add "github:<owner>/dsh-mobile-access"
+dsh plugin --profile desktop add "github:shao-yihan/dsh-mobile-access"
 ```
 
-或下载本仓库，在 DSH 的插件管理器中通过「添加插件」选择本目录。
+仓库地址：<https://github.com/shao-yihan/dsh-mobile-access>。也可以下载本仓库，在 DSH 的插件管理器中通过「添加插件」选择本目录。
 
 > 本仓库同时是一个标准 DSH bundle：`cordis.patch.yml` 插入 Host 行 `dsh-mobile-access`，`client.js` 通过 `dsh.client` 自动加载。
 
@@ -183,12 +183,11 @@ docs/                 设计与发布说明
 test/                 Node 内置测试运行器的单元测试
 ```
 
-## 发布（GitHub）
+## 仓库维护（GitHub）
 
-1. 新建空仓库（例如 `dsh-mobile-access`），推送本目录。
-2. 把 README 中的 `github:<owner>/dsh-mobile-access` 替换成实际仓库地址。
-3. 不需要 npm 发布即可安装；如果以后发布到 npm，用户也可以 `dsh plugin --profile desktop add dsh-mobile-access`。
-4. 发布前检查：`git tag v0.1.0`、`LICENSE`、`locale/*.json`、`icon.svg` 与 `files` 白名单包含所有运行所需文件。
+- 代码仓库：<https://github.com/shao-yihan/dsh-mobile-access>（默认分支 `main`）。
+- 不需要 npm 发布即可安装；如果以后发布到 npm，用户也可以 `dsh plugin --profile desktop add dsh-mobile-access`。
+- 发版前检查：`git tag v0.1.0`、`LICENSE`、`locale/*.json`、`icon.svg` 与 `files` 白名单包含所有运行所需文件。维护与发布步骤见 [docs/PUBLISHING.md](./docs/PUBLISHING.md)。
 
 ## English
 
